@@ -19,21 +19,22 @@ Before launch:
 
 # Starter Club pages: Meta ads to the website (added Dec 11, 2026)
 
-Three more pages on this site, for the website's Starter Club offer. They do not go to Amazon.
+Four more pages on this site, for the website's Starter Club offer. They do not go to Amazon.
 Every button goes to `bakekozykraft.com/b2g2`, and the ad's own `utm_*` and `fbclid` ride along.
 
 | Page | Angle | Pair it with | Destination URL |
 | --- | --- | --- | --- |
 | c1 · 7 reasons | Why beginners start with a live starter. The monthly box is reason 3. | "Stop babysitting" video | https://www.theloafreport.com/c1 |
 | c2 · The quitter | Tried sourdough once and quit. It was the starter, not you. | "The quitter" video | https://www.theloafreport.com/c2 |
-| c3 · Arrives alive | The starter is where sourdough goes wrong. This one shows up alive. | The "arrives alive" ads (current best angle) | https://www.theloafreport.com/c3 |
+| c3 · What's in your bread | Read the back of your bread bag: a long ingredient list vs flour, water and salt. Facts only, no health claims. | Any Buy 2 Get 2 or holiday ad | https://www.theloafreport.com/c3 |
+| c4 · Sourdough myths | 5 things people get wrong about sourdough (takes weeks, needs gear, daily feeding, always sour, easy to kill). | Any Buy 2 Get 2 or holiday ad | https://www.theloafreport.com/c4 |
 
 Test setup:
 - Control is the same ad sent straight to `https://www.bakekozykraft.com/b2g2`. Same ad, same audience, same budget. Only the link changes.
 - Cold audiences only. Retargeting keeps going straight to /b2g2.
 - Optimize for Purchase on the website pixel (1910109106215479). These pages fire that same pixel: PageView, ViewContent at 50% scroll, and a custom `BridgeClubClick` on every button.
 - Judge on cost per first box against the $43 break-even, at about 30 purchases a page. Early read at 1,000 visitors a page: how many reach /b2g2 and add to cart.
-- Keep your usual `utm_*` on the ad URL. Each page also adds `lr=c1` (or c2, c3) to the website link, so the site's analytics can split the three.
+- Keep your usual `utm_*` on the ad URL. Each page also adds `lr=c1` (or c2, c3, c4) to the website link, so the site's analytics can split them.
 
 Before launch:
 - Confirm the website pixel is allowed to fire on theloafreport.com (Events Manager, traffic permissions).

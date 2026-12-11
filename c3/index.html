@@ -6,13 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="only light">
-<title>Your Sourdough Starter Should Show Up Alive</title>
-<meta name="description" content="No two weeks of feeding a jar and hoping. It's fed, bubbling and ready for one morning feed.">
+<title>Read the Back of Your Bread Bag</title>
+<meta name="description" content="A supermarket loaf can list 30 ingredients or more. Real bread needs three.">
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="KozyKraft">
-<meta property="og:title" content="Your Sourdough Starter Should Show Up Alive">
-<meta property="og:description" content="No two weeks of feeding a jar and hoping. It's fed, bubbling and ready for one morning feed.">
+<meta property="og:title" content="Read the Back of Your Bread Bag">
+<meta property="og:description" content="A supermarket loaf can list 30 ingredients or more. Real bread needs three.">
 <meta property="og:url" content="https://www.theloafreport.com/c3">
 <meta property="og:image" content="https://www.bakekozykraft.com/club/gallery/four-jars-bakery-studio-1100.avif">
 <meta name="twitter:card" content="summary_large_image">
@@ -170,6 +170,14 @@ p { margin: 0 0 14px; }
 .t.three td { width: 25%; }
 .t.three .kk { width: 28%; }
 .t.three thead .kk { font-size: 15px; }
+.labels { display: grid; grid-template-columns: 1.35fr 1fr; gap: 10px; margin: 0 0 10px; align-items: start; }
+.label { border-radius: 6px; padding: 12px 12px 13px; border: 1px solid var(--line); background: #fff; }
+.label.real { background: var(--peach); border-color: var(--peach-line); }
+.label-name { display: block; font-family: var(--serif); font-weight: 490; font-size: 18px; letter-spacing: -0.02em; text-transform: lowercase; color: var(--brown); margin: 0 0 8px; line-height: 1.15; }
+.ingredients { margin: 0; font-size: 11.5px; line-height: 1.45; text-transform: uppercase; letter-spacing: .01em; color: var(--ink); overflow-wrap: anywhere; }
+.label.real .ingredients { font-size: 15px; line-height: 1.5; }
+.label-note { font-size: 13px; color: var(--muted); margin: 0 0 34px; }
+.myth { display: block; font-size: 13px; font-weight: 650; color: var(--maroon); margin: 0 0 6px; }
 
 </style>
 
@@ -189,15 +197,16 @@ p { margin: 0 0 14px; }
     <span class="tag">live starter club</span>
   </div>
 
-  <h1>your starter should show up <em>alive.</em></h1>
-  <p class="sub">No two weeks of feeding a jar and hoping. It's fed, bubbling and ready for one morning feed.</p>
+  <h1>read the back of your <em>bread bag.</em></h1>
+  <p class="sub">A supermarket loaf can list 30 ingredients or more. Real bread needs three.</p>
   <div class="rating"><span class="stars" role="img" aria-label="5 stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span>
 <span>4.9 from 1,247 reviews</span></div>
 
 
-  <!-- BODY: c3, "arrives alive". The pain is the starter itself; the fix is one that shows up alive. Pairs with the arrives-alive ads. -->
+  <!-- BODY: c3, "what's in your bread". The pain is the ingredient list on a store loaf; the fix is bread you bake yourself.
+       Facts only. No health claims: nothing about digestion, bloating, gut or blood sugar. -->
   <figure class="photo wide">
-    <img src="/images/club-unbox.jpg" srcset="/images/club-unbox-640.jpg 640w, /images/club-unbox.jpg 1200w" sizes="(max-width: 680px) 100vw, 600px" alt="Hands lifting a jar of KozyKraft live sourdough starter out of the KozyKraft polka-dot box" width="1200" height="896" loading="eager" decoding="async">
+    <img src="/images/club-store-loaf.jpg" srcset="/images/club-store-loaf-640.jpg 640w, /images/club-store-loaf.jpg 1200w" sizes="(max-width: 680px) 100vw, 600px" alt="A hand squeezing a soft, pale sliced loaf in a plain plastic bag" width="1200" height="896" loading="eager" decoding="async">
   </figure>
 
   <div class="cta">
@@ -207,64 +216,45 @@ p { margin: 0 0 14px; }
 
 
   <section class="block">
-    <h2>the starter is where sourdough <em>goes wrong</em></h2>
-  <figure class="photo wide">
-    <img src="/images/club-dead-jar.jpg" srcset="/images/club-dead-jar-640.jpg 640w, /images/club-dead-jar.jpg 1200w" sizes="(max-width: 680px) 100vw, 600px" alt="A failed homemade sourdough starter, flat and grey, in a jar on a messy kitchen counter" width="1200" height="896" loading="lazy" decoding="async">
-  </figure>
+    <h2>what's actually <em>in there</em></h2>
+  <!-- LABEL VS LABEL: the left list is a typical composite, not any one brand's label. Keep it generic. -->
+  <div class="labels">
+    <div class="label store">
+      <span class="label-name">a supermarket loaf</span>
+      <p class="ingredients"><b>Ingredients:</b> enriched wheat flour, water, sugar, yeast, soybean oil, salt, wheat gluten, dough conditioners (sodium stearoyl lactylate, mono- and diglycerides, DATEM, calcium peroxide), calcium propionate (preservative), calcium sulfate, monocalcium phosphate, soy lecithin, vinegar.</p>
+    </div>
+    <div class="label real">
+      <span class="label-name">real sourdough</span>
+      <p class="ingredients"><b>Ingredients:</b> flour, water, salt.</p>
+    </div>
+  </div>
+  <p class="label-note">The left list is typical of what's printed on a supermarket sandwich loaf. Yours may be shorter or longer.</p>
 
-    <p>The recipe isn't the hard part. Getting a starter alive, and keeping it that way, is.</p>
-    <ul class="plain">
-      <li><b>Two weeks of feeding.</b> From scratch, you feed a jar of flour and water every day and wait.</li>
-      <li><b>No way to tell.</b> Is it sleeping or dead? You find out after you've sunk a week into it.</li>
-      <li><b>Flour down the drain.</b> Every feed means pouring part of it out.</li>
-    </ul>
+    <p>After flour and water, the next biggest ingredient in supermarket white bread is usually sugar. Then oil, dough conditioners to keep it soft, and a preservative so it can sit in a bag for a week.</p>
   </section>
 
   <section class="block">
-    <h2>and a weak starter bakes <em>a brick</em></h2>
+    <h2>built to last, not <em>to taste</em></h2>
   <figure class="photo sq">
-    <img src="/images/club-flat-loaf.jpg" srcset="/images/club-flat-loaf-640.jpg 640w, /images/club-flat-loaf.jpg 1200w" sizes="(max-width: 680px) 100vw, 600px" alt="A flat, dense homemade loaf cut open on a cooling rack" width="1200" height="1200" loading="lazy" decoding="async">
+    <img src="/images/club-two-slices.jpg" srcset="/images/club-two-slices-640.jpg 640w, /images/club-two-slices.jpg 1200w" sizes="(max-width: 680px) 100vw, 600px" alt="A pale square slice of supermarket bread beside a thick slice of crusty sourdough" width="1200" height="1200" loading="lazy" decoding="async">
   </figure>
 
-    <p>Flat, dense, gummy in the middle. Most people blame themselves. It was the starter.</p>
+    <p>A factory line can take flour to a finished loaf in a couple of hours. The softeners and preservatives are there because the bread has to survive the truck, the shelf and a week on your counter.</p>
   </section>
 
   <section class="block">
-    <h2>so we send it <em>already alive</em></h2>
-  <figure class="photo sq">
-    <img src="/images/club-alive.jpg" srcset="/images/club-alive-640.jpg 640w, /images/club-alive.jpg 1200w" sizes="(max-width: 680px) 100vw, 600px" alt="A wooden spoon lifting stretchy, bubbly live sourdough starter" width="1200" height="1200" loading="lazy" decoding="async">
-  </figure>
-
-    <p>We feed every jar within 24 hours of shipping, so it's bubbling when you open the box. It ships cold, in an insulated box with an ice pack, door to door. Not dried. Not something you have to grow.</p>
+    <h2>even the "sourdough" <em>isn't always</em></h2>
+    <p>There's no legal definition of sourdough in the US. Plenty of store loaves with sourdough on the bag are raised with commercial yeast and soured with vinegar.</p>
+    <p>Flip it over. If the list has yeast in it, it isn't traditional sourdough.</p>
   </section>
 
-  <table class="t three">
-    <thead>
-      <tr><th scope="col"><span class="sr">Compared on</span></th><th scope="col">From scratch</th><th scope="col">Dried flakes</th><th scope="col" class="kk">arrives alive</th></tr>
-    </thead>
-    <tbody>
-      <tr><th scope="row">First loaf</th><td>2+ weeks</td><td>5 to 7 days</td><td class="kk">1 to 2 days</td></tr>
-      <tr><th scope="row">The work</th><td>Feed it daily</td><td>Wake it up for days</td><td class="kk">One morning feed</td></tr>
-      <tr><th scope="row">On day one</th><td>Flour paste</td><td>Dry flakes</td><td class="kk">Alive and bubbling</td></tr>
-    </tbody>
-  </table>
-
-
   <section class="block">
-    <h2>from the box to <em>warm bread</em></h2>
+    <h2>real bread is <em>three things</em></h2>
   <figure class="photo sq">
-    <img src="/images/club-feed.jpg" srcset="/images/club-feed-640.jpg 640w, /images/club-feed.jpg 1200w" sizes="(max-width: 680px) 100vw, 600px" alt="A hand tipping a spoon of flour into an open jar of KozyKraft live sourdough starter" width="1200" height="1200" loading="lazy" decoding="async">
+    <img src="/images/club-three-bowls.jpg" srcset="/images/club-three-bowls-640.jpg 640w, /images/club-three-bowls.jpg 1200w" sizes="(max-width: 680px) 100vw, 600px" alt="Three small bowls holding flour, water and salt" width="1200" height="1200" loading="lazy" decoding="async">
   </figure>
 
-    <ol class="steps">
-      <li><span><b>Open the box.</b>Your starter is already alive.</span></li>
-      <li><span><b>One morning feed.</b>Flour and water, stirred in. That's the work.</span></li>
-      <li><span><b>Bake in 1 to 2 days.</b>The video course walks you through the loaf.</span></li>
-    </ol>
-  <figure class="photo sq">
-    <img src="/images/club-crumb.jpg" srcset="/images/club-crumb-640.jpg 640w, /images/club-crumb.jpg 1200w" sizes="(max-width: 680px) 100vw, 600px" alt="Hands slicing a sourdough loaf with an open, airy crumb beside a dish of butter" width="1200" height="1200" loading="lazy" decoding="async">
-  </figure>
-
+    <p>Flour, water and salt. A live starter does the rising, slowly, the way bread was made before factories. You can pronounce everything in it, because you put it there.</p>
   </section>
 
   <div class="cta">
@@ -274,12 +264,22 @@ p { margin: 0 0 14px; }
 
 
   <section class="block">
-    <h2>if it doesn't bubble, we <em>make it right</em></h2>
+    <h2>the only catch is <em>the starter</em></h2>
   <figure class="photo sq">
-    <img src="/images/club-bubbles.jpg" srcset="/images/club-bubbles-640.jpg 640w, /images/club-bubbles.jpg 1200w" sizes="(max-width: 680px) 100vw, 600px" alt="Active sourdough starter full of bubbles, risen well above a rubber band on the jar" width="1200" height="1200" loading="lazy" decoding="async">
+    <img src="/images/club-alive.jpg" srcset="/images/club-alive-640.jpg 640w, /images/club-alive.jpg 1200w" sizes="(max-width: 680px) 100vw, 600px" alt="A wooden spoon lifting stretchy, bubbly live sourdough starter" width="1200" height="1200" loading="lazy" decoding="async">
   </figure>
 
-    <p>This is what yours should look like after a feed. If it isn't bubbling by day 7, we make it right.</p>
+    <p>Real sourdough needs a live starter, and growing one from scratch takes two weeks of daily feeding. That's where most people give up and go back to the bag.</p>
+    <p>So we send it already alive. We feed every jar within 24 hours of shipping, so it's bubbling when you open the box. One morning feed and you can bake in 1 to 2 days.</p>
+  </section>
+
+  <section class="block">
+    <h2>you know what's on <em>your table</em></h2>
+  <figure class="photo sq">
+    <img src="/images/club-toast.jpg" srcset="/images/club-toast-640.jpg 640w, /images/club-toast.jpg 1200w" sizes="(max-width: 680px) 100vw, 600px" alt="Buttered sourdough toast on a breakfast table with hands reaching for a slice" width="1200" height="1200" loading="lazy" decoding="async">
+  </figure>
+
+    <p>When you bake it, you pick the flour and nothing goes in that you didn't add. Our classic starter is organic flour, filtered water and wild yeast. Made in the USA, with no preservatives.</p>
   </section>
 
   <section class="block">
@@ -288,16 +288,11 @@ p { margin: 0 0 14px; }
     <img src="/images/club-doorstep.jpg" srcset="/images/club-doorstep-640.jpg 640w, /images/club-doorstep.jpg 1200w" sizes="(max-width: 680px) 100vw, 600px" alt="The KozyKraft polka-dot box, printed KozyKraft better bread, on a doormat at a front door" width="1200" height="1200" loading="lazy" decoding="async">
   </figure>
 
-    <p>A starter in the fridge needs feeding whether you have the time or not. That's the other place people quit.</p>
-    <p>So a fresh, fed box lands on your doorstep every month. Bake with it, enjoy it, and let the next one come to you. You never babysit a starter again.</p>
+    <p>A starter in the fridge needs feeding whether you have the time or not. So a fresh, fed box lands on your doorstep every month. Bake with it, enjoy it, and let the next one come to you.</p>
   </section>
 
   <section class="block">
     <h2>pick your <em>four</em></h2>
-  <figure class="photo sq">
-    <img src="/images/club-chocolate.jpg" srcset="/images/club-chocolate-640.jpg 640w, /images/club-chocolate.jpg 1200w" sizes="(max-width: 680px) 100vw, 600px" alt="A jar of KozyKraft chocolate sourdough starter in front of a dark chocolate sourdough loaf" width="1200" height="1200" loading="lazy" decoding="async">
-  </figure>
-
     <p>Every box holds four jars, and you pick the flavors. Bake a different loaf every weekend.</p>
   <ul class="flavors">
     <li><img src="https://www.bakekozykraft.com/club/flavors/jar-mature-organic-640.webp" alt="A jar of KozyKraft live sourdough starter, mature and organic" width="640" height="640" loading="lazy" decoding="async"><span><b>mature + organic</b>Our signature heirloom starter</span></li>

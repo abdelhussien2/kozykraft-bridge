@@ -1,5 +1,5 @@
 #!/bin/bash
-# Photos for the Starter Club pages (c1, c2, c3).
+# Photos for the Starter Club pages (c1, c2, c3, c4).
 # Downloads the Dec 11, 2026 Higgsfield renders, keeps the full-size PNGs with the other
 # Higgsfield outputs, and writes web-size JPEGs (1200px and 640px) into src/images/ and images/.
 # Run from anywhere:  bash build/club-images.sh      (macOS: uses curl and sips, nothing to install)
@@ -35,10 +35,18 @@ get table      hf_20261211_155717_aa7464ae-2a59-4de3-b41e-a6b459eabfc4
 get flour      hf_20261211_155717_59cfa33c-5c93-4a9a-93e6-252fac825507
 get gifts      hf_20261211_155710_8f9fde0a-76a0-42e0-a181-a98d2a737acc
 get chocolate  hf_20261211_155712_9d98aaaf-71d3-41df-a94a-2ffee01d9550
+# c3 "what's in your bread" and c4 "myths" (added Dec 11)
+get store-loaf  hf_20261211_171609_62a20aeb-6bd4-4634-b089-12a4fddfc317
+get two-slices  hf_20261211_171609_bf2c0057-8eb6-4327-aa06-2f2c8e3c0495
+get three-bowls hf_20261211_171610_260d4a6b-ffe6-44d0-818b-08811cb4cd4c
+get toast       hf_20261211_171611_4f93f1fa-f73e-49ee-9744-056f1a47bdcc
+get gear        hf_20261211_171608_700a6b4d-d54b-41bf-a6f2-52a4a1e4682b
+get simple-kit  hf_20261211_171611_6780036e-d0c1-457b-970d-a76319785937
+get tear-loaf   hf_20261211_171612_a16ec15e-6000-4544-8b05-074fef2195eb
 
 # Every photo the three pages point at must now exist.
 missing=0
-for f in $(grep -oh '/images/club-[a-z0-9-]*\.jpg' c1/index.html c2/index.html c3/index.html | sort -u); do
+for f in $(grep -oh '/images/club-[a-z0-9-]*\.jpg' c1/index.html c2/index.html c3/index.html c4/index.html | sort -u); do
   [ -s ".$f" ] || { echo "MISSING $f"; missing=1; }
 done
 [ "$missing" = 0 ] || { echo "Stopped: some photos are missing. Nothing was pushed."; exit 1; }

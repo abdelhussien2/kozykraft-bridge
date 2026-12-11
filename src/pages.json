@@ -108,12 +108,24 @@
     "badge": false
   },
   "c3": {
-    "title": "Your Sourdough Starter Should Show Up Alive",
-    "subhead": "No two weeks of feeding a jar and hoping. It's fed, bubbling and ready for one morning feed.",
-    "h1Html": "your starter should show up <em>alive.</em>",
+    "title": "Read the Back of Your Bread Bag",
+    "subhead": "A supermarket loaf can list 30 ingredients or more. Real bread needs three.",
+    "h1Html": "read the back of your <em>bread bag.</em>",
     "layout": "layout-club.html",
     "key": "club_c3",
     "body": "c3.html",
+    "reviewsInBody": true,
+    "byline": false,
+    "showPromo": false,
+    "badge": false
+  },
+  "c4": {
+    "title": "5 Things People Get Wrong About Sourdough",
+    "subhead": "Most of what scares people off sourdough isn't true anymore.",
+    "h1Html": "5 things people get wrong about <em>sourdough</em>",
+    "layout": "layout-club.html",
+    "key": "club_c4",
+    "body": "c4.html",
     "reviewsInBody": true,
     "byline": false,
     "showPromo": false,

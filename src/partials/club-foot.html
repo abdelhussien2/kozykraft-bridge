@@ -1,0 +1,49 @@
+  <div class="foot">
+    <p>This is a sponsored advertorial published by Kozy Kraft LLC, the makers of the starters shown here.</p>
+    <p>Prices checked {{CLUB_CHECKED}}.</p>
+    <p><a href="/privacy.html">Privacy Policy</a> | <a href="/terms.html">Terms</a> | <a href="/contact.html">Contact</a></p>
+  </div>
+
+</div>
+
+<!-- STICKY BUY BAR (shows after the first scroll) -->
+<div class="sticky-space"></div>
+<div class="sticky" id="clubSticky">
+  <a class="btn club-link" data-pos="sticky" href="{{PAGE_CLUB_URL}}" rel="noopener">get my first box<small>Four jars for ${{CLUB_FIRST}}. Ships free.</small></a>
+</div>
+
+<script>
+  // Buttons: go to the website offer, carrying the ad's utm_* and fbclid so the sale is credited to the ad.
+  // If the ad URL has no utm_*, the page adds its own (utm_source=loafreport, utm_campaign=<page>).
+  // "lr=<page>" always rides along so the website's analytics can tell the three pages apart.
+  (function(){
+    var C = window.KKC, qs = new URLSearchParams(window.location.search), out = new URLSearchParams();
+    var keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id', 'fbclid', 'gclid', 'ttclid'];
+    var hadUtm = false;
+    keys.forEach(function(k){ if (qs.has(k)) { out.set(k, qs.get(k)); if (k.indexOf('utm_') === 0) hadUtm = true; } });
+    if (!hadUtm) { out.set('utm_source', 'loafreport'); out.set('utm_medium', 'bridge'); out.set('utm_campaign', C.VARIANT); }
+    out.set('lr', C.VARIANT);
+    var dest = C.URL + (C.URL.indexOf('?') < 0 ? '?' : '&') + out.toString();
+    document.querySelectorAll('a.club-link').forEach(function(a){
+      a.href = dest;
+      a.addEventListener('click', function(){
+        if (C.pixelOn && typeof fbq !== 'undefined') fbq('trackCustom', 'BridgeClubClick', { variant: C.VARIANT, position: a.dataset.pos });
+      });
+    });
+
+    var viewed = false;
+    function viewContent(){
+      if (viewed) return;
+      viewed = true;
+      if (C.pixelOn && typeof fbq !== 'undefined') fbq('track', 'ViewContent', { variant: C.VARIANT, content_name: 'starter club bridge ' + C.VARIANT });
+    }
+    setTimeout(viewContent, 15000);
+    var sticky = document.getElementById('clubSticky'), offer = document.getElementById('offer');
+    window.addEventListener('scroll', function(){
+      var scrolled = (window.scrollY + window.innerHeight) / document.documentElement.scrollHeight;
+      var atOffer = offer && offer.getBoundingClientRect().top < window.innerHeight * 0.7 && offer.getBoundingClientRect().bottom > 80;
+      if (sticky) sticky.classList.toggle('visible', window.scrollY > 500 && !atOffer);
+      if (scrolled >= 0.5) viewContent();
+    }, { passive: true });
+  })();
+</script>

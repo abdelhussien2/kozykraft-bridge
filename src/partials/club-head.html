@@ -1,0 +1,55 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="only light">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="KozyKraft">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{DESCRIPTION}}">
+<meta property="og:url" content="https://www.theloafreport.com/{{VARIANT}}">
+<meta property="og:image" content="{{CLUB_IMG}}/club/gallery/four-jars-bakery-studio-1100.avif">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!-- ============ STARTER CLUB PAGES (c1, c2, c3) ============
+     These pages send Meta traffic to the website's Starter Club offer, not to Amazon.
+     Every value lives in src/club.config.json:
+       URL        where every button goes. Incoming utm_* and fbclid are passed through.
+       IMG_BASE   brand images are loaded from the website (the /club/ and /v3/ folders there).
+       PIXEL_ID   the WEBSITE's Meta pixel, so these pages and the checkout share one dataset.
+       FIRST_BOX / WAS / RENEWAL / RATING / REVIEWS   shown on the page. Change them the same day
+                  the website changes, set PRICE_CHECKED, rebuild, push.
+     ========================================================= -->
+<script>
+  window.KKC = {{CLUB_JSON_HTML}};
+  KKC.VARIANT = '{{VARIANT}}';
+  KKC.pixelOn = /^\d{15,16}$/.test(KKC.PIXEL_ID);
+  if (KKC.pixelOn) {
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', KKC.PIXEL_ID);
+    fbq('track', 'PageView', { variant: KKC.VARIANT });
+  }
+</script>
+
+<link rel="preconnect" href="{{CLUB_IMG}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,650&family=Fraunces:ital,opsz,wght@0,9..144,490;1,9..144,490&display=swap">
+
+<style>
+{{> club.css}}
+</style>

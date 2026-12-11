@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Assembles the bridge-test pages from shared partials.
 //
-//   node build/assemble.mjs           write v1/ … v5/ and google/index.html, plus index.html (= v1), publish
+//   node build/assemble.mjs           write v1/ … v5/, google/ and c1/ … c3/ index.html, plus index.html (= v1), publish
 //                                     src/images/* to images/ (src/ itself is not deployed), and write
 //                                     api/_site.json (pixel id + Graph version for /api/capi)
 //   node build/assemble.mjs --check   exit 1 if any committed page is out of date with src/
@@ -20,6 +20,10 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'src');
 const pages = JSON.parse(readFileSync(join(SRC, 'pages.json'), 'utf8'));
 const site = JSON.parse(readFileSync(join(SRC, 'site.config.json'), 'utf8'));
+// Starter Club pages (pages.json "layout": "layout-club.html") send traffic to the website offer, not Amazon.
+// Their own settings live in src/club.config.json, so the Amazon pages' inline config never changes.
+const CLUB_FILE = join(SRC, 'club.config.json');
+const club = existsSync(CLUB_FILE) ? JSON.parse(readFileSync(CLUB_FILE, 'utf8')) : null;
 
 // Generated images live in src/images/; an `X-800.webp` beside `X.webp` is its phone-size version.
 const SRC_IMAGES = join(SRC, 'images');
@@ -118,7 +122,30 @@ const deadlineSpans = (site.DEADLINES || []).map((d, i) => `<span class="dl dl-$
 const DEADLINE_BAR_HTML = deadlineSpans ? `<div class="deadline-bar" role="note">${deadlineSpans}</div>\n` : '';
 const DEADLINE_LINE_HTML = deadlineSpans ? `    <div class="deadline-line">${deadlineSpans}</div>\n` : '';
 
+// Variables for the Starter Club layout. PAGE_CLUB_URL is each button's plain-HTML href (works with JS off);
+// the page script then adds the ad's own utm_* and fbclid.
+function clubVars(variant, page) {
+  if (!club) return {};
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(club.PRICE_CHECKED || '');
+  if (!m) throw new Error('club.config.json PRICE_CHECKED must be YYYY-MM-DD (the day the prices were last checked on the website)');
+  const sep = club.URL.includes('?') ? '&' : '?';
+  return {
+    CLUB_JSON_HTML: JSON.stringify({ URL: club.URL, PIXEL_ID: club.PIXEL_ID }).replace(/</g, '\\u003c'),
+    CLUB_IMG: club.IMG_BASE,
+    PAGE_CLUB_URL: `${club.URL}${sep}utm_source=loafreport&utm_medium=bridge&utm_campaign=${variant}&lr=${variant}`,
+    CLUB_FIRST: club.FIRST_BOX,
+    CLUB_WAS: club.WAS,
+    CLUB_RENEW: club.RENEWAL,
+    CLUB_RATING: club.RATING,
+    CLUB_REVIEWS: club.REVIEWS,
+    CLUB_CHECKED: new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }),
+    H1_HTML: page.h1Html || escapeHtml(page.title),
+  };
+}
+
 function buildPage(variant, page) {
+  // Club pages have no /images/ hero; give the shared hero variables something harmless.
+  page = { hero: { file: '', alt: '', caption: '' }, ...page };
   // Each page's own Attribution key: meta_vN on the Meta pages, "google" on the product page (pages.json "key").
   const pageKey = page.key || 'meta_' + variant;
   const vars = {
@@ -148,6 +175,7 @@ function buildPage(variant, page) {
     END_TRUST_LINE: badgeOn(page)
       ? '#1 Best Seller in Bread Mixes on Amazon · Made in Ohio · Day-7 bubble guarantee'
       : 'Made in Ohio · Fast Shipping · Day-7 bubble guarantee',
+    ...clubVars(variant, page),
     VARIANT: variant,
     SHOW_PROMO: page.showPromo ? 'true' : 'false',
     TITLE: page.title,

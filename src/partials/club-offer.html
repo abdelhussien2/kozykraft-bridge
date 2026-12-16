@@ -1,17 +1,18 @@
   <!-- OFFER CARD: same offer as bakekozykraft.com/b2g2. Prices come from src/club.config.json.
-       The renewal price is shown on the website before checkout, so it is not repeated here. -->
+       The renewal price is shown on the website before checkout, so it is not repeated here.
+       Founder rule (Dec 15): never promote skipping a month on these pages. -->
   <section class="offer" id="offer">
     <div class="dots" aria-hidden="true"></div>
 {{> club-gal.html NAME=four-jars-bakery-studio SHAPE=wide W=1100 H=819 LOAD=lazy ALT=The KozyKraft Starter Club box with four jars of live sourdough starter and a bread bag}}
-    <span class="pill">buy 2, get 2 free</span>
+{{OFFER_NUM_HTML}}    <span class="pill">{{CLUB_DEAL_NAME}}: {{CLUB_DEAL}}</span>
     <h2>get the four-pack and your free gifts for only <em>${{CLUB_FIRST}}</em></h2>
-    <p class="was">Four live starters, normally <s>${{CLUB_WAS}}</s>.</p>
+    <p class="was">Four live starters, normally <s>${{CLUB_WAS}}</s>. That's ${{CLUB_PER_JAR}} a jar.</p>
     <ul class="checks">
       <li>Four jars, and you pick the flavors</li>
-      <li>Free video course and beeswax bread bag</li>
+      <li>Free beeswax bread bag (listed at ${{CLUB_BAG}}) and video course</li>
       <li>Free shipping</li>
       <li>Bubbles by day 7, or we make it right</li>
     </ul>
-    <a class="btn club-link" data-pos="offer" href="{{PAGE_CLUB_URL}}" rel="noopener">get my first box</a>
-    <p class="btn-note">Skip a month, change your flavors or cancel anytime.</p>
+    <a class="btn club-link" data-pos="offer" href="{{PAGE_CLUB_URL}}" rel="noopener">get 2 jars free</a>
+    <p class="btn-note">Change your flavors or cancel anytime.</p>
   </section>

@@ -1,6 +1,6 @@
 #!/bin/bash
-# Photos for the Starter Club pages (c1, c2, c3, c4).
-# Downloads the Dec 11, 2026 Higgsfield renders, keeps the full-size PNGs with the other
+# Photos for the Starter Club pages (c1, c2, c3).
+# Downloads the Dec 11 and Dec 15, 2026 Higgsfield renders, keeps the full-size PNGs with the other
 # Higgsfield outputs, and writes web-size JPEGs (1200px and 640px) into src/images/ and images/.
 # Run from anywhere:  bash build/club-images.sh      (macOS: uses curl and sips, nothing to install)
 set -euo pipefail
@@ -43,10 +43,19 @@ get toast       hf_20261211_171611_4f93f1fa-f73e-49ee-9744-056f1a47bdcc
 get gear        hf_20261211_171608_700a6b4d-d54b-41bf-a6f2-52a4a1e4682b
 get simple-kit  hf_20261211_171611_6780036e-d0c1-457b-970d-a76319785937
 get tear-loaf   hf_20261211_171612_a16ec15e-6000-4544-8b05-074fef2195eb
+# Dec 15 ad-matched pages: c1 money angle, c2 "keeps dying". Until this script runs on the Mac, src/images/ holds
+# 800px stand-ins for these seven; running it replaces them with full-size versions made from the original renders.
+get bakery-loaf hf_20261216_010102_d98f16a3-092a-47c2-a225-7ace42beb159
+get flat-jar    hf_20261216_010459_2b80962f-68df-4dc2-9af7-65e2a0e2bce9
+get cold-window hf_20261216_010102_db74adbd-9eed-4238-8976-fa7cf8695ce4
+get tap-water   hf_20261216_010103_8c8921e1-5a98-4a41-8d86-06d8951ed898
+get flakes      hf_20261216_010104_a134a6b4-4907-4c9f-b39a-4b20234b015f
+get fridge-jar  hf_20261216_010102_1031f5dd-4ae1-4344-87f5-c509544410f9
+get two-loaves  hf_20261216_010102_ffbc650c-d509-461c-8d6f-e0471a43f797
 
 # Every photo the three pages point at must now exist.
 missing=0
-for f in $(grep -oh '/images/club-[a-z0-9-]*\.jpg' c1/index.html c2/index.html c3/index.html c4/index.html | sort -u); do
+for f in $(grep -oh '/images/club-[a-z0-9-]*\.jpg' c1/index.html c2/index.html c3/index.html | sort -u); do
   [ -s ".$f" ] || { echo "MISSING $f"; missing=1; }
 done
 [ "$missing" = 0 ] || { echo "Stopped: some photos are missing. Nothing was pushed."; exit 1; }

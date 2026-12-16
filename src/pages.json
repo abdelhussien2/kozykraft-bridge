@@ -84,51 +84,51 @@
     }
   },
   "c1": {
-    "title": "7 Reasons Beginners Start Sourdough With a Live Starter",
-    "subhead": "Read this before you spend two weeks feeding a jar of flour and water.",
-    "h1Html": "7 reasons beginners start with a <em>live</em> starter",
-    "layout": "layout-club.html",
+    "title": "7 Reasons Home Bakers Stopped Buying Bakery Sourdough",
+    "subhead": "A good bakery loaf runs $8 to $12. The same loaf from your own oven costs a dollar or two.",
+    "h1Html": "7 reasons home bakers stopped buying <em>bakery sourdough</em>",
     "key": "club_c1",
     "body": "c1.html",
+    "offerNum": "07",
+    "layout": "layout-club.html",
     "reviewsInBody": true,
     "byline": false,
     "showPromo": false,
-    "badge": false
+    "badge": false,
+    "kicker": "Read this before your next bakery run",
+    "ctaNote": "Four live jars at ${PER_JAR} each. Ships free."
   },
   "c2": {
-    "title": "Tried Sourdough Once and Quit? It Wasn't You.",
-    "subhead": "It wasn't you. It was the two weeks of babysitting a jar of flour and water.",
-    "h1Html": "tried sourdough once and <em>quit?</em>",
-    "layout": "layout-club.html",
+    "title": "5 Reasons Your Sourdough Starter Keeps Dying (And None of Them Are You)",
+    "subhead": "You followed the steps and the jar still went flat. Here's what was working against you.",
+    "h1Html": "5 reasons your sourdough starter keeps dying <em>(and none of them are you)</em>",
+    "h1Class": "long",
     "key": "club_c2",
     "body": "c2.html",
+    "offerNum": "",
+    "layout": "layout-club.html",
     "reviewsInBody": true,
     "byline": false,
     "showPromo": false,
-    "badge": false
+    "badge": false,
+    "kicker": "Read this before you start another jar"
   },
   "c3": {
-    "title": "Read the Back of Your Bread Bag",
-    "subhead": "A supermarket loaf can list 30 ingredients or more. Real bread needs three.",
-    "h1Html": "read the back of your <em>bread bag.</em>",
-    "layout": "layout-club.html",
+    "title": "I Skipped the 7-Day Wait. 6 Things I Didn't Expect When My Starter Arrived Alive.",
+    "subhead": "What shows up when the starter is already alive, with reviews from people who ordered it.",
+    "h1Html": "I skipped the 7-day wait. <em>6 things I didn't expect</em> when my starter arrived alive.",
+    "h1Class": "long asis",
     "key": "club_c3",
     "body": "c3.html",
+    "offerNum": "06",
+    "layout": "layout-club.html",
     "reviewsInBody": true,
     "byline": false,
     "showPromo": false,
-    "badge": false
+    "badge": false,
+    "kicker": "Read this before you start from scratch"
   },
   "c4": {
-    "title": "5 Things People Get Wrong About Sourdough",
-    "subhead": "Most of what scares people off sourdough isn't true anymore.",
-    "h1Html": "5 things people get wrong about <em>sourdough</em>",
-    "layout": "layout-club.html",
-    "key": "club_c4",
-    "body": "c4.html",
-    "reviewsInBody": true,
-    "byline": false,
-    "showPromo": false,
-    "badge": false
+    "redirectTo": "c1"
   }
 }

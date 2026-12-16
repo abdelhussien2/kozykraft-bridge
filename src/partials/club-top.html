@@ -1,5 +1,6 @@
 <!-- 1. DISCLOSURE BAR + MASTHEAD + HEADLINE -->
-<div class="bar">✦ A paid post from the KozyKraft kitchen, written and published by Kozy Kraft LLC</div>
+<div class="bar">Paid post, written and published by Kozy Kraft LLC</div>
+<a class="deal club-link" data-pos="dealbar" href="{{PAGE_CLUB_URL}}" rel="noopener"><b>{{CLUB_DEAL_NAME}}</b> {{CLUB_DEAL}} <span aria-hidden="true">→</span></a>
 
 <div class="wrap">
 
@@ -11,6 +12,7 @@
     <span class="tag">live starter club</span>
   </div>
 
-  <h1>{{H1_HTML}}</h1>
+{{KICKER_HTML}}  <h1 class="{{H1_CLASS}}">{{H1_HTML}}</h1>
   <p class="sub">{{SUBHEAD}}</p>
+  <p class="meta">By the KozyKraft kitchen · Updated {{CLUB_CHECKED}}</p>
   <div class="rating">{{> club-stars.html}}<span>{{CLUB_RATING}} from {{CLUB_REVIEWS}} reviews</span></div>

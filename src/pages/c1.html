@@ -1,58 +1,57 @@
-  <!-- BODY: c1, the 7-reason listicle. Pairs with the "stop babysitting" ad. -->
-{{> club-img.html NAME=jar-loaf SHAPE=wide H=896 LOAD=eager ALT=A small open jar of KozyKraft live sourdough starter beside a freshly baked sourdough loaf}}
+  <!-- BODY: c1, the money angle. Pairs with the ad "7 reasons home bakers stopped buying bakery sourdough".
+       Reader already wants a starter. No sourdough teaching. The page sells on unit prices, the way Javvy sells per cup:
+       the bakery habit per month, the loaf at home, the price of ONE jar, then the value of the whole first box.
+       Reason 07 is the offer card (pages.json "offerNum"). Prices in the cost card are typical ranges, labeled as such.
+       "Leave two tablespoons behind and feed it" is from KozyKraft's own care guide. -->
+{{> club-img.html NAME=bakery-loaf SHAPE=hero H=900 LOAD=eager ALT=A sourdough loaf in a paper bag being paid for at a bakery counter}}
 {{> club-cta.html POS=hero}}
-{{> club-compare.html}}
+{{> club-trust.html}}
 
   <section class="block">
     <span class="num" aria-hidden="true">01</span>
-    <h2>it shows up <em>alive</em></h2>
-{{> club-img.html NAME=alive SHAPE=sq H=1200 LOAD=lazy ALT=A wooden spoon lifting stretchy, bubbly live sourdough starter}}
-    <p>We feed every jar within 24 hours of shipping, so it's bubbling when you open the box. The two weeks of feeding, pouring off and guessing are already done.</p>
+    <h2>the bakery habit runs <em>$70 to $100 a month</em></h2>
+    <p>A good sourdough loaf is $8 to $12 now. Two a week adds up faster than most people notice.</p>
+{{> club-math.html}}
   </section>
 
   <section class="block">
     <span class="num" aria-hidden="true">02</span>
-    <h2>one feed, warm bread in <em>a day or two</em></h2>
-{{> club-img.html NAME=feed SHAPE=sq H=1200 LOAD=lazy ALT=A hand tipping a spoon of flour into an open jar of KozyKraft live sourdough starter}}
-    <p>Give it flour and water in the morning and you can bake in 1 to 2 days. No five-day wake-up. No waiting to find out whether it worked.</p>
+    <h2>the loaf itself is <em>a dollar or two</em></h2>
+{{> club-img.html NAME=two-loaves SHAPE=sq H=1200 LOAD=lazy ALT=Two home-baked sourdough loaves cooling on a rack, one sliced}}
+    <p>Sourdough is flour, water and salt. A loaf takes about a pound of flour, which runs $1 to $2 depending on the bag. The rest of the bakery price isn't ingredients.</p>
+    <p>The only thing you're missing is the starter.</p>
   </section>
 
   <section class="block">
     <span class="num" aria-hidden="true">03</span>
-    <h2>you never <em>babysit</em> a starter again</h2>
-{{> club-img.html NAME=doorstep SHAPE=sq H=1200 LOAD=lazy ALT=The KozyKraft polka-dot box, printed KozyKraft better bread, on a doormat at a front door}}
-    <p>This is the part people quit over. A starter in the fridge needs feeding whether you have the time or not.</p>
-    <p>So a fresh, fed box lands on your doorstep every month. Bake with it, enjoy it, and let the next one come to you. No feeding schedule. No guilt when life gets busy.</p>
+    <h2>one jar costs less than <em>two bakery loaves</em></h2>
+{{> club-img.html NAME=jar-loaf SHAPE=wide H=896 LOAD=lazy ALT=A small open jar of KozyKraft live sourdough starter beside a freshly baked sourdough loaf}}
+    <p>In this box, each live jar works out to ${{CLUB_PER_JAR}}. And a jar doesn't stop at one loaf. Leave two tablespoons behind, feed it, and it's ready to bake again.</p>
+    <p>By your third loaf, the jar has paid for itself.</p>
+{{> club-more.html POS=r3}}
+  </section>
+
+  <section class="block">
+    <span class="num" aria-hidden="true">04</span>
+    <h2>four flavors, <em>one box</em></h2>
+{{> club-img.html NAME=chocolate SHAPE=sq H=1200 LOAD=lazy ALT=A jar of KozyKraft chocolate sourdough starter in front of a dark chocolate sourdough loaf}}
+    <p>Mature + organic, San Francisco, gluten free and chocolate. You pick the four. That's a different loaf every week, and a fresh box of four arrives each month.</p>
   </section>
 
 {{> club-cta.html POS=mid1}}
 
   <section class="block">
-    <span class="num" aria-hidden="true">04</span>
-    <h2>you become the baker <em>everyone asks</em></h2>
-{{> club-img.html NAME=table SHAPE=sq H=1200 LOAD=lazy ALT=Friends and family reaching for pieces of a torn sourdough loaf on a wooden table}}
-    <p>Four jars come in every box, and you pick the flavors. That's a different loaf every weekend, with almost none of the work.</p>
-{{> club-flavors.html}}
-  </section>
-
-  <section class="block">
     <span class="num" aria-hidden="true">05</span>
-    <h2>someone walks you through the <em>first loaf</em></h2>
-{{> club-img.html NAME=gifts SHAPE=sq H=1200 LOAD=lazy ALT=A KozyKraft bread bag holding a sourdough loaf beside a tablet playing a baking lesson}}
-    <p>Your first box comes with a four-lesson video course, yours for life, and a beeswax bread bag to keep the loaf fresh. You're never left staring at a jar wondering what to do next.</p>
+    <h2>you bake this week, and a flat jar <em>costs you nothing</em></h2>
+{{> club-img.html NAME=feed SHAPE=sq H=1200 LOAD=lazy ALT=A hand tipping a spoon of flour into an open jar of KozyKraft live sourdough starter}}
+    <p>Every jar is fed within 24 hours of shipping. One morning feed, and you bake in 1 to 2 days.</p>
+    <p>If yours isn't bubbling by day 7, we make it right. No wasted flour and no starting over.</p>
   </section>
 
   <section class="block">
     <span class="num" aria-hidden="true">06</span>
-    <h2>three ingredients, and a <em>promise</em></h2>
-{{> club-img.html NAME=flour SHAPE=sq H=1200 LOAD=lazy ALT=A wooden scoop of flour and a small glass pitcher of water on linen}}
-    <p>Our classic starter is organic flour, filtered water and wild yeast. Made in the USA, with no preservatives. And if yours isn't bubbling by day 7, we make it right.</p>
-  </section>
-
-{{> club-cta.html POS=mid2}}
-
-  <section class="block">
-    <span class="num" aria-hidden="true">07</span>
-    <h2>skip, swap or cancel <em>anytime</em></h2>
-    <p>Going away? Skip a month. Fell for the chocolate? Change your flavors. Had enough? Cancel anytime. You stay because the bread is good, not because you're stuck.</p>
+    <h2>${{CLUB_STACK}} of starter and gifts for <em>${{CLUB_FIRST}}</em></h2>
+{{> club-img.html NAME=gifts SHAPE=sq H=1200 LOAD=lazy ALT=A KozyKraft bread bag holding a sourdough loaf beside a tablet playing a baking lesson}}
+{{> club-stack.html}}
+{{> club-more.html POS=r6}}
   </section>

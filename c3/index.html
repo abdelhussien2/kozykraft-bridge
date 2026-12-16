@@ -6,13 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="only light">
-<title>Read the Back of Your Bread Bag</title>
-<meta name="description" content="A supermarket loaf can list 30 ingredients or more. Real bread needs three.">
+<title>I Skipped the 7-Day Wait. 6 Things I Didn't Expect When My Starter Arrived Alive.</title>
+<meta name="description" content="What shows up when the starter is already alive, with reviews from people who ordered it.">
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="KozyKraft">
-<meta property="og:title" content="Read the Back of Your Bread Bag">
-<meta property="og:description" content="A supermarket loaf can list 30 ingredients or more. Real bread needs three.">
+<meta property="og:title" content="I Skipped the 7-Day Wait. 6 Things I Didn't Expect When My Starter Arrived Alive.">
+<meta property="og:description" content="What shows up when the starter is already alive, with reviews from people who ordered it.">
 <meta property="og:url" content="https://www.theloafreport.com/c3">
 <meta property="og:image" content="https://www.bakekozykraft.com/club/gallery/four-jars-bakery-studio-1100.avif">
 <meta name="twitter:card" content="summary_large_image">
@@ -28,6 +28,7 @@
        URL        where every button goes. Incoming utm_* and fbclid are passed through.
        IMG_BASE   brand images are loaded from the website (the /club/ and /v3/ folders there).
        PIXEL_ID   the WEBSITE's Meta pixel, so these pages and the checkout share one dataset.
+       DEAL_NAME / DEAL / BAG_VALUE   the running offer, in the ad's words (deal bar, buttons, offer card).
        FIRST_BOX / WAS / RENEWAL / RATING / REVIEWS   shown on the page. Change them the same day
                   the website changes, set PRICE_CHECKED, rebuild, push.
      ========================================================= -->
@@ -179,13 +180,61 @@ p { margin: 0 0 14px; }
 .label-note { font-size: 13px; color: var(--muted); margin: 0 0 34px; }
 .myth { display: block; font-size: 13px; font-weight: 650; color: var(--maroon); margin: 0 0 6px; }
 
+/* Dec 15, 2026: ad-matched pages. Deal bar, trust strip, fix callout, inline review, cost card. */
+.bar { font-size: 12px; padding: 7px 16px; }
+.deal { display: block; background: var(--maroon); color: #FFF4E6; text-align: center; text-decoration: none; font-size: 14px; line-height: 1.3; padding: 10px 16px; }
+.deal b { font-weight: 650; text-transform: uppercase; letter-spacing: .06em; font-size: 11px; background: rgba(255, 244, 230, .16); padding: 3px 8px; border-radius: 99px; margin-right: 6px; white-space: nowrap; }
+.deal:focus-visible { outline-offset: -3px; }
+h1.long { font-size: clamp(31px, 8.5vw, 46px); line-height: 1.03; letter-spacing: -0.035em; }
+.photo { border-radius: 10px; }
+.btn { border-radius: 8px; box-shadow: 0 1px 0 rgba(31, 27, 23, .25), 0 10px 22px -12px rgba(64, 37, 28, .55); }
+.cta { margin: 4px 0 18px; }
+.block + .cta, .t + .cta { margin-bottom: 38px; }
+.trust { list-style: none; margin: 0 0 36px; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display: grid; gap: 7px; font-size: 14px; font-weight: 500; color: var(--brown); }
+.trust li { position: relative; padding-left: 26px; }
+.trust li::before { content: ""; position: absolute; left: 3px; top: .32em; width: 12px; height: 6px; border-left: 2.5px solid var(--sage); border-bottom: 2.5px solid var(--sage); transform: rotate(-45deg); }
+.block { margin-bottom: 44px; }
+.block .num { font-size: 54px; }
+.more { display: inline-block; font-weight: 650; font-size: 16px; color: var(--brown); text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 5px; margin: 2px 0 0; padding: 6px 0; }
+.fix { background: var(--peach); border-left: 3px solid var(--orange); border-radius: 0 8px 8px 0; padding: 12px 14px 13px; margin: 0; color: var(--brown); }
+.fix b { display: block; font-size: 11px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--maroon); margin: 0 0 3px; }
+.quote { margin: 0 0 14px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 16px 14px; }
+.quote blockquote { margin: 8px 0 6px; font-family: var(--serif); font-style: italic; font-weight: 490; font-size: 21px; line-height: 1.25; letter-spacing: -0.02em; color: var(--brown); }
+.quote figcaption { font-size: 14px; color: var(--muted); }
+.math { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 4px 16px 12px; margin: 2px 0 0; }
+.math .row { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 13px 0; border-bottom: 1px dashed #D9C9AE; color: var(--muted); font-size: 15px; line-height: 1.25; }
+.math .row b { font-family: var(--serif); font-weight: 490; font-size: 22px; letter-spacing: -0.02em; color: var(--brown); white-space: nowrap; }
+.math .row small { display: block; font-size: 13px; }
+.math .row.kk { color: var(--brown); font-weight: 650; }
+.math .row.kk small { font-weight: 400; color: var(--muted); }
+.math .row.kk b { color: var(--orange); font-size: 26px; }
+.math .row.sum b { font-size: 18px; }
+.math-note { font-size: 12.5px; color: var(--muted); margin: 10px 0 0; }
+.offer { border-radius: 12px; }
+.offer .num { margin-top: -4px; }
+.review { border-radius: 10px; }
+.photo.hero img { aspect-ratio: 3 / 2; object-fit: cover; }
+.photo.hero { margin-bottom: 14px; }
+h1.asis { text-transform: none; }
+/* Dec 15 audit: kicker line, written-by line, value stack card. */
+.kicker-top { display: inline-block; font-size: 12px; font-weight: 650; letter-spacing: .05em; text-transform: uppercase; color: var(--maroon); background: var(--peach); border-radius: 99px; padding: 5px 11px; margin: 22px 0 0; }
+.kicker-top + h1 { margin-top: 12px; }
+.meta { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+.math.stack { margin: 0 0 14px; padding-bottom: 4px; }
+.math.stack .row b s { color: var(--muted); text-decoration-thickness: 1.5px; }
+.math.stack .row b.free-b { font-family: var(--sans); font-size: 12px; font-weight: 650; letter-spacing: .05em; text-transform: uppercase; color: #fff; background: var(--sage); padding: 3px 8px; border-radius: 3px; }
+.math.stack .row.kk { border-bottom: 0; }
+.math.stack .row.kk b { font-size: 30px; }
+.math .row.sum b { font-size: 22px; }
+
 </style>
 
 </head>
 <body>
 
 <!-- 1. DISCLOSURE BAR + MASTHEAD + HEADLINE -->
-<div class="bar">✦ A paid post from the KozyKraft kitchen, written and published by Kozy Kraft LLC</div>
+<div class="bar">Paid post, written and published by Kozy Kraft LLC</div>
+<a class="deal club-link" data-pos="dealbar" href="https://www.bakekozykraft.com/b2g2?offer=b2g2&amp;purchase-type=subscription&amp;utm_source=loafreport&amp;utm_medium=bridge&amp;utm_campaign=c3&amp;lr=c3" rel="noopener"><b>Holiday Bakehouse</b> buy 2, get 2 free <span aria-hidden="true">→</span></a>
 
 <div class="wrap">
 
@@ -197,132 +246,112 @@ p { margin: 0 0 14px; }
     <span class="tag">live starter club</span>
   </div>
 
-  <h1>read the back of your <em>bread bag.</em></h1>
-  <p class="sub">A supermarket loaf can list 30 ingredients or more. Real bread needs three.</p>
+  <p class="kicker-top">Read this before you start from scratch</p>
+  <h1 class="long asis">I skipped the 7-day wait. <em>6 things I didn't expect</em> when my starter arrived alive.</h1>
+  <p class="sub">What shows up when the starter is already alive, with reviews from people who ordered it.</p>
+  <p class="meta">By the KozyKraft kitchen · Updated December 15, 2026</p>
   <div class="rating"><span class="stars" role="img" aria-label="5 stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span>
 <span>4.9 from 1,247 reviews</span></div>
 
 
-  <!-- BODY: c3, "what's in your bread". The pain is the ingredient list on a store loaf; the fix is bread you bake yourself.
-       Facts only. No health claims: nothing about digestion, bloating, gut or blood sugar. -->
-  <figure class="photo wide">
-    <img src="/images/club-store-loaf.jpg" srcset="/images/club-store-loaf-640.jpg 640w, /images/club-store-loaf.jpg 1200w" sizes="(max-width: 680px) 100vw, 600px" alt="A hand squeezing a soft, pale sliced loaf in a plain plastic bag" width="1200" height="896" loading="eager" decoding="async">
+  <!-- BODY: c3, the arrives-alive angle. Pairs with the ad "I skipped the 7-day wait. 6 things I didn't expect when my starter arrived alive."
+       The headline is the ad's line. Nothing below it invents a narrator: every point is a product fact,
+       and the two quotes are full sentences from written reviews on bakekozykraft.com/b2g2 (checked Dec 15, 2026). Keep them word for word.
+       Thing 06 is the offer card (pages.json "offerNum"). -->
+  <figure class="photo hero">
+    <img src="/images/club-unbox.jpg" srcset="/images/club-unbox-640.jpg 640w, /images/club-unbox.jpg 1200w" sizes="(max-width: 680px) 100vw, 600px" alt="Hands lifting a jar of KozyKraft live sourdough starter out of the polka-dot box" width="1200" height="900" loading="eager" decoding="async">
   </figure>
 
   <div class="cta">
-    <a class="btn club-link" data-pos="hero" href="https://www.bakekozykraft.com/b2g2?offer=b2g2&amp;purchase-type=subscription&amp;utm_source=loafreport&amp;utm_medium=bridge&amp;utm_campaign=c3&amp;lr=c3" rel="noopener">get my first box</a>
-    <p class="btn-note">Four jars for $59.96. Ships free.</p>
+    <a class="btn club-link" data-pos="hero" href="https://www.bakekozykraft.com/b2g2?offer=b2g2&amp;purchase-type=subscription&amp;utm_source=loafreport&amp;utm_medium=bridge&amp;utm_campaign=c3&amp;lr=c3" rel="noopener">get 2 jars free</a>
+    <p class="btn-note">Buy 2, get 2 free: four jars for $59.96. Ships free.</p>
   </div>
 
-
-  <section class="block">
-    <h2>what's actually <em>in there</em></h2>
-  <!-- LABEL VS LABEL: the left list is a typical composite, not any one brand's label. Keep it generic. -->
-  <div class="labels">
-    <div class="label store">
-      <span class="label-name">a supermarket loaf</span>
-      <p class="ingredients"><b>Ingredients:</b> enriched wheat flour, water, sugar, yeast, soybean oil, salt, wheat gluten, dough conditioners (sodium stearoyl lactylate, mono- and diglycerides, DATEM, calcium peroxide), calcium propionate (preservative), calcium sulfate, monocalcium phosphate, soy lecithin, vinegar.</p>
-    </div>
-    <div class="label real">
-      <span class="label-name">real sourdough</span>
-      <p class="ingredients"><b>Ingredients:</b> flour, water, salt.</p>
-    </div>
-  </div>
-  <p class="label-note">The left list is typical of what's printed on a supermarket sandwich loaf. Yours may be shorter or longer.</p>
-
-    <p>After flour and water, the next biggest ingredient in supermarket white bread is usually sugar. Then oil, dough conditioners to keep it soft, and a preservative so it can sit in a bag for a week.</p>
-  </section>
-
-  <section class="block">
-    <h2>built to last, not <em>to taste</em></h2>
-  <figure class="photo sq">
-    <img src="/images/club-two-slices.jpg" srcset="/images/club-two-slices-640.jpg 640w, /images/club-two-slices.jpg 1200w" sizes="(max-width: 680px) 100vw, 600px" alt="A pale square slice of supermarket bread beside a thick slice of crusty sourdough" width="1200" height="1200" loading="lazy" decoding="async">
-  </figure>
-
-    <p>A factory line can take flour to a finished loaf in a couple of hours. The softeners and preservatives are there because the bread has to survive the truck, the shelf and a week on your counter.</p>
-  </section>
-
-  <section class="block">
-    <h2>even the "sourdough" <em>isn't always</em></h2>
-    <p>There's no legal definition of sourdough in the US. Plenty of store loaves with sourdough on the bag are raised with commercial yeast and soured with vinegar.</p>
-    <p>Flip it over. If the list has yeast in it, it isn't traditional sourdough.</p>
-  </section>
-
-  <section class="block">
-    <h2>real bread is <em>three things</em></h2>
-  <figure class="photo sq">
-    <img src="/images/club-three-bowls.jpg" srcset="/images/club-three-bowls-640.jpg 640w, /images/club-three-bowls.jpg 1200w" sizes="(max-width: 680px) 100vw, 600px" alt="Three small bowls holding flour, water and salt" width="1200" height="1200" loading="lazy" decoding="async">
-  </figure>
-
-    <p>Flour, water and salt. A live starter does the rising, slowly, the way bread was made before factories. You can pronounce everything in it, because you put it there.</p>
-  </section>
-
-  <div class="cta">
-    <a class="btn club-link" data-pos="mid1" href="https://www.bakekozykraft.com/b2g2?offer=b2g2&amp;purchase-type=subscription&amp;utm_source=loafreport&amp;utm_medium=bridge&amp;utm_campaign=c3&amp;lr=c3" rel="noopener">get my first box</a>
-    <p class="btn-note">Four jars for $59.96. Ships free.</p>
-  </div>
+  <ul class="trust" aria-label="What you get with every box">
+    <li>Free shipping</li>
+    <li>Bubbles by day 7, or we make it right</li>
+    <li>Cancel anytime</li>
+  </ul>
 
 
   <section class="block">
-    <h2>the only catch is <em>the starter</em></h2>
+    <span class="num" aria-hidden="true">01</span>
+    <h2>it's bubbling when you <em>open the box</em></h2>
   <figure class="photo sq">
     <img src="/images/club-alive.jpg" srcset="/images/club-alive-640.jpg 640w, /images/club-alive.jpg 1200w" sizes="(max-width: 680px) 100vw, 600px" alt="A wooden spoon lifting stretchy, bubbly live sourdough starter" width="1200" height="1200" loading="lazy" decoding="async">
   </figure>
 
-    <p>Real sourdough needs a live starter, and growing one from scratch takes two weeks of daily feeding. That's where most people give up and go back to the bag.</p>
-    <p>So we send it already alive. We feed every jar within 24 hours of shipping, so it's bubbling when you open the box. One morning feed and you can bake in 1 to 2 days.</p>
+    <p>Every jar is fed within 24 hours of shipping and travels in an insulated box with an ice pack. What you open is alive, not a packet of dry flakes.</p>
   </section>
 
   <section class="block">
-    <h2>you know what's on <em>your table</em></h2>
+    <span class="num" aria-hidden="true">02</span>
+    <h2>one feed, then <em>you bake</em></h2>
+  <figure class="photo sq">
+    <img src="/images/club-feed.jpg" srcset="/images/club-feed-640.jpg 640w, /images/club-feed.jpg 1200w" sizes="(max-width: 680px) 100vw, 600px" alt="A hand tipping a spoon of flour into an open jar of KozyKraft live sourdough starter" width="1200" height="1200" loading="lazy" decoding="async">
+  </figure>
+
+    <p>Flour and water in the morning, and you bake in 1 to 2 days. Not after a week or two of feeding.</p>
+  </section>
+
+  <table class="t three">
+    <thead>
+      <tr><th scope="col"><span class="sr">Compared on</span></th><th scope="col">From scratch</th><th scope="col">Dried flakes</th><th scope="col" class="kk">arrives alive</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">First loaf</th><td>2+ weeks</td><td>5 to 7 days</td><td class="kk">1 to 2 days</td></tr>
+      <tr><th scope="row">The work</th><td>Feed it daily</td><td>Wake it up for days</td><td class="kk">One morning feed</td></tr>
+      <tr><th scope="row">On day one</th><td>Flour paste</td><td>Dry flakes</td><td class="kk">Alive and bubbling</td></tr>
+    </tbody>
+  </table>
+
+
+  <section class="block">
+    <span class="num" aria-hidden="true">03</span>
+    <h2>the first loaf <em>actually rises</em></h2>
+  <figure class="photo sq">
+    <img src="/images/club-crumb.jpg" srcset="/images/club-crumb-640.jpg 640w, /images/club-crumb.jpg 1200w" sizes="(max-width: 680px) 100vw, 600px" alt="A freshly baked sourdough loaf being sliced on a wooden board" width="1200" height="1200" loading="lazy" decoding="async">
+  </figure>
+
+    <figure class="quote"><span class="stars" role="img" aria-label="5 stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span>
+<blockquote>“My first loaf had an amazing rise, a crisp crust, and that perfect tangy sourdough flavor.”</blockquote><figcaption>Gabby, verified purchase</figcaption></figure>
+
+  </section>
+
+  <div class="cta">
+    <a class="btn club-link" data-pos="mid1" href="https://www.bakekozykraft.com/b2g2?offer=b2g2&amp;purchase-type=subscription&amp;utm_source=loafreport&amp;utm_medium=bridge&amp;utm_campaign=c3&amp;lr=c3" rel="noopener">get 2 jars free</a>
+    <p class="btn-note">Buy 2, get 2 free: four jars for $59.96. Ships free.</p>
+  </div>
+
+
+  <section class="block">
+    <span class="num" aria-hidden="true">04</span>
+    <h2>it tastes like an <em>old starter</em></h2>
   <figure class="photo sq">
     <img src="/images/club-toast.jpg" srcset="/images/club-toast-640.jpg 640w, /images/club-toast.jpg 1200w" sizes="(max-width: 680px) 100vw, 600px" alt="Buttered sourdough toast on a breakfast table with hands reaching for a slice" width="1200" height="1200" loading="lazy" decoding="async">
   </figure>
 
-    <p>When you bake it, you pick the flour and nothing goes in that you didn't add. Our classic starter is organic flour, filtered water and wild yeast. Made in the USA, with no preservatives.</p>
+    <figure class="quote"><span class="stars" role="img" aria-label="5 stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span>
+<blockquote>“Starter I make from scratch took much longer to have the established flavor I got from this starter.”</blockquote><figcaption>KateC, verified purchase</figcaption></figure>
+
+    <p>Our mature + organic jar is a 100-year heirloom culture, not a two-week-old one.</p>
   </section>
 
   <section class="block">
-    <h2>and you never have to <em>keep it alive</em></h2>
+    <span class="num" aria-hidden="true">05</span>
+    <h2>there's nothing to <em>keep alive</em></h2>
   <figure class="photo sq">
     <img src="/images/club-doorstep.jpg" srcset="/images/club-doorstep-640.jpg 640w, /images/club-doorstep.jpg 1200w" sizes="(max-width: 680px) 100vw, 600px" alt="The KozyKraft polka-dot box, printed KozyKraft better bread, on a doormat at a front door" width="1200" height="1200" loading="lazy" decoding="async">
   </figure>
 
-    <p>A starter in the fridge needs feeding whether you have the time or not. So a fresh, fed box lands on your doorstep every month. Bake with it, enjoy it, and let the next one come to you.</p>
-  </section>
-
-  <section class="block">
-    <h2>pick your <em>four</em></h2>
-    <p>Every box holds four jars, and you pick the flavors. Bake a different loaf every weekend.</p>
-  <ul class="flavors">
-    <li><img src="https://www.bakekozykraft.com/club/flavors/jar-mature-organic-640.webp" alt="A jar of KozyKraft live sourdough starter, mature and organic" width="640" height="640" loading="lazy" decoding="async"><span><b>mature + organic</b>Our signature heirloom starter</span></li>
-    <li><img src="https://www.bakekozykraft.com/club/flavors/jar-san-francisco-640.webp" alt="A jar of KozyKraft San Francisco sourdough starter" width="640" height="640" loading="lazy" decoding="async"><span><b>san francisco</b>Classic tangy west coast sour</span></li>
-    <li><img src="https://www.bakekozykraft.com/club/flavors/jar-gluten-free-640.webp" alt="A jar of KozyKraft gluten free sourdough starter" width="640" height="640" loading="lazy" decoding="async"><span><b>gluten free</b>Brown-rice culture for gluten-free loaves</span></li>
-    <li><img src="https://www.bakekozykraft.com/club/flavors/jar-chocolate-640.webp" alt="A jar of KozyKraft chocolate sourdough starter" width="640" height="640" loading="lazy" decoding="async"><span><b>chocolate</b>Cocoa-kissed, for dark dessert breads</span></li>
-  </ul>
-
-  </section>
-
-  <section class="block">
-    <h2>your first box comes with <em>gifts</em></h2>
-  <figure class="photo sq">
-    <img src="/images/club-gifts.jpg" srcset="/images/club-gifts-640.jpg 640w, /images/club-gifts.jpg 1200w" sizes="(max-width: 680px) 100vw, 600px" alt="A KozyKraft bread bag holding a sourdough loaf beside a tablet playing a baking lesson" width="1200" height="1200" loading="lazy" decoding="async">
-  </figure>
-
-  <ul class="included" aria-label="Included with your first box">
-    <li><span class="free">free</span><b>bubbling guarantee</b>Bubbles by day 7, or we make it right</li>
-    <li><span class="free">free</span><b>shipping</b>On every box</li>
-    <li><span class="free">free</span><b>sourdough course</b>4 video lessons, yours for life</li>
-    <li><span class="free">free</span><b>bread bag</b>Beeswax, in your first box</li>
-  </ul>
-
+    <p>A fresh, fed box lands on your doorstep every month. Bake with it, enjoy it, and let the next one come to you. No feeding schedule.</p>
   </section>
 
 
   <!-- REVIEWS: full sentences from the written reviews on bakekozykraft.com/b2g2, checked word for word Dec 11, 2026. Keep them word for word. -->
   <div class="dots" aria-hidden="true"></div>
   <section class="reviews">
-    <h2>what first-time bakers <em>say</em></h2>
+    <h2>what customers <em>say</em></h2>
     <figure class="review"><span class="stars" role="img" aria-label="5 stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span>
 <blockquote>“Within just a couple of feedings, it was bubbly and ready to bake with.”</blockquote><figcaption>Gabby, verified purchase</figcaption></figure>
     <figure class="review"><span class="stars" role="img" aria-label="5 stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span>
@@ -334,30 +363,32 @@ p { margin: 0 0 14px; }
 
 
   <!-- OFFER CARD: same offer as bakekozykraft.com/b2g2. Prices come from src/club.config.json.
-       The renewal price is shown on the website before checkout, so it is not repeated here. -->
+       The renewal price is shown on the website before checkout, so it is not repeated here.
+       Founder rule (Dec 15): never promote skipping a month on these pages. -->
   <section class="offer" id="offer">
     <div class="dots" aria-hidden="true"></div>
   <figure class="photo wide">
     <img src="https://www.bakekozykraft.com/club/gallery/four-jars-bakery-studio-800.avif" srcset="https://www.bakekozykraft.com/club/gallery/four-jars-bakery-studio-400.avif 400w, https://www.bakekozykraft.com/club/gallery/four-jars-bakery-studio-640.avif 640w, https://www.bakekozykraft.com/club/gallery/four-jars-bakery-studio-800.avif 800w, https://www.bakekozykraft.com/club/gallery/four-jars-bakery-studio-1100.avif 1100w" sizes="(max-width: 680px) 100vw, 600px" alt="The KozyKraft Starter Club box with four jars of live sourdough starter and a bread bag" width="1100" height="819" loading="lazy" decoding="async">
   </figure>
 
-    <span class="pill">buy 2, get 2 free</span>
+    <span class="num" aria-hidden="true">06</span>
+    <span class="pill">Holiday Bakehouse: buy 2, get 2 free</span>
     <h2>get the four-pack and your free gifts for only <em>$59.96</em></h2>
-    <p class="was">Four live starters, normally <s>$119.96</s>.</p>
+    <p class="was">Four live starters, normally <s>$119.96</s>. That's $14.99 a jar.</p>
     <ul class="checks">
       <li>Four jars, and you pick the flavors</li>
-      <li>Free video course and beeswax bread bag</li>
+      <li>Free beeswax bread bag (listed at $30) and video course</li>
       <li>Free shipping</li>
       <li>Bubbles by day 7, or we make it right</li>
     </ul>
-    <a class="btn club-link" data-pos="offer" href="https://www.bakekozykraft.com/b2g2?offer=b2g2&amp;purchase-type=subscription&amp;utm_source=loafreport&amp;utm_medium=bridge&amp;utm_campaign=c3&amp;lr=c3" rel="noopener">get my first box</a>
-    <p class="btn-note">Skip a month, change your flavors or cancel anytime.</p>
+    <a class="btn club-link" data-pos="offer" href="https://www.bakekozykraft.com/b2g2?offer=b2g2&amp;purchase-type=subscription&amp;utm_source=loafreport&amp;utm_medium=bridge&amp;utm_campaign=c3&amp;lr=c3" rel="noopener">get 2 jars free</a>
+    <p class="btn-note">Change your flavors or cancel anytime.</p>
   </section>
 
 
   <div class="foot">
     <p>This is a sponsored advertorial published by Kozy Kraft LLC, the makers of the starters shown here.</p>
-    <p>Prices checked December 11, 2026.</p>
+    <p>Prices checked December 15, 2026.</p>
     <p><a href="/privacy.html">Privacy Policy</a> | <a href="/terms.html">Terms</a> | <a href="/contact.html">Contact</a></p>
   </div>
 
@@ -366,7 +397,7 @@ p { margin: 0 0 14px; }
 <!-- STICKY BUY BAR (shows after the first scroll) -->
 <div class="sticky-space"></div>
 <div class="sticky" id="clubSticky">
-  <a class="btn club-link" data-pos="sticky" href="https://www.bakekozykraft.com/b2g2?offer=b2g2&amp;purchase-type=subscription&amp;utm_source=loafreport&amp;utm_medium=bridge&amp;utm_campaign=c3&amp;lr=c3" rel="noopener">get my first box<small>Four jars for $59.96. Ships free.</small></a>
+  <a class="btn club-link" data-pos="sticky" href="https://www.bakekozykraft.com/b2g2?offer=b2g2&amp;purchase-type=subscription&amp;utm_source=loafreport&amp;utm_medium=bridge&amp;utm_campaign=c3&amp;lr=c3" rel="noopener">get 2 jars free<small>Buy 2, get 2 free: four jars for $59.96. Ships free.</small></a>
 </div>
 
 <script>
@@ -399,7 +430,7 @@ p { margin: 0 0 14px; }
     window.addEventListener('scroll', function(){
       var scrolled = (window.scrollY + window.innerHeight) / document.documentElement.scrollHeight;
       var atOffer = offer && offer.getBoundingClientRect().top < window.innerHeight * 0.7 && offer.getBoundingClientRect().bottom > 80;
-      if (sticky) sticky.classList.toggle('visible', window.scrollY > 500 && !atOffer);
+      if (sticky) sticky.classList.toggle('visible', window.scrollY > 320 && !atOffer);
       if (scrolled >= 0.5) viewContent();
     }, { passive: true });
   })();
